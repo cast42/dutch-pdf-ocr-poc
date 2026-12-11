@@ -9,6 +9,7 @@ from pathlib import Path
 from dutch_pdf_ocr_poc.docling import DoclingConfig, run_docling_pdf
 from dutch_pdf_ocr_poc.evaluate import RunResult, evaluate_directory, format_comparison_table
 from dutch_pdf_ocr_poc.lightonocr import LightOnOcrConfig, run_lightonocr_pdf
+from dutch_pdf_ocr_poc.liteparse import LiteParseRunnerConfig, run_liteparse_pdf
 from dutch_pdf_ocr_poc.pdf_loader import inspect_pdf
 from dutch_pdf_ocr_poc.tesseract import TesseractConfig, run_tesseract_pdf
 
@@ -94,6 +95,27 @@ def build_parser() -> argparse.ArgumentParser:
     vlm_parser.add_argument("--max-edge", type=int, default=1540, help="Max rendered edge in pixels.")
     vlm_parser.add_argument("--threads", type=int, default=None, help="CPU thread count for llama-mtmd-cli.")
 
+    lp_parser = subparsers.add_parser("liteparse", help="Run Track C: LiteParse + OCRia-nano on CPU.")
+    lp_parser.add_argument("input_path", type=Path, help="Path to a PDF file or directory of PDFs.")
+    lp_parser.add_argument("--output-dir", type=Path, default=Path("outputs/liteparse"))
+    lp_parser.add_argument(
+        "--ocr-backend",
+        default="ocria-nano",
+        help="LiteParse OCR backend (default: ocria-nano).",
+    )
+    lp_parser.add_argument("--dpi", type=float, default=None, help="Optional render DPI for scanned pages.")
+    lp_parser.add_argument(
+        "--workers",
+        type=int,
+        default=None,
+        help="Override concurrent CPU workers (defaults to OMP_NUM_THREADS).",
+    )
+    lp_parser.add_argument(
+        "--no-pull",
+        action="store_true",
+        help="Do not automatically download the ocria-nano model package if missing.",
+    )
+
     eval_parser = subparsers.add_parser("evaluate", help="Compare generated Markdown against ground truth.")
     eval_parser.add_argument("--ground-truth", type=Path, default=Path("data/ground_truth_md"))
     eval_parser.add_argument("--outputs", type=Path, default=Path("outputs"))
@@ -154,6 +176,21 @@ def main(argv: list[str] | None = None) -> int:
             md_path, _ = _write_run_outputs(result, args.output_dir)
             print(
                 f"[lightonocr] {pdf_path.name} -> {md_path} ({result.total_seconds:.2f}s, {result.peak_rss_mb:.1f} MB)"
+            )
+        return 0
+
+    if args.command == "liteparse":
+        cfg = LiteParseRunnerConfig(
+            ocr_backend=args.ocr_backend,
+            dpi=args.dpi,
+            num_workers=args.workers,
+            auto_pull_model=not args.no_pull,
+        )
+        for pdf_path in _collect_pdfs(args.input_path):
+            result = run_liteparse_pdf(pdf_path, config=cfg)
+            md_path, _ = _write_run_outputs(result, args.output_dir)
+            print(
+                f"[liteparse] {pdf_path.name} -> {md_path} ({result.total_seconds:.2f}s, {result.peak_rss_mb:.1f} MB)"
             )
         return 0
 

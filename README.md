@@ -10,6 +10,7 @@ This project implements the pipelines and evaluation harness described in [dutch
 - **Baseline (`tesseract.py`):** Tesseract 5 (`nld+eng`) via `pytesseract`.
 - **Track A (`docling.py`):** Docling + RapidOCR (`onnxruntime`, Latin recognition) with CPU `TableFormer` (`fast` / `accurate`).
 - **Track B (`lightonocr.py`):** `lightonai/LightOnOCR-3-0.8B` via `llama-mtmd-cli` (`llama.cpp` GGUF).
+- **Track C (`liteparse.py`):** LlamaIndex `LiteParse` + `OCRia-nano` (32M ONNX local CPU parser; note custom Open RAIL-M model license).
 - **Evaluation (`evaluate.py`):** Whitespace-normalized CER/WER (`jiwer`), Dutch diacritics, euro (`€`) and decimal-comma checks, Markdown structure counts, latency percentiles, and peak RSS (`psutil`).
 
 ## Prerequisites
@@ -49,6 +50,9 @@ just run lightonocr data/input_pdfs \
   --mmproj models/mmproj-LightOnOCR-3-0.8B.gguf \
   --max-edge 1540 \
   --output-dir outputs/lightonocr
+
+# Track C: LiteParse + OCRia-nano on CPU (auto-pulls ocria-nano weights on first run)
+just run liteparse data/input_pdfs --output-dir outputs/liteparse
 
 # Evaluate all outputs against ground truth
 just run evaluate --report outputs/comparison.md
