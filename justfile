@@ -32,7 +32,7 @@ docs-serve *args:
     uv run zensical serve {{args}}
 
 run *args:
-    uv run python-minimal-boilerplate {{args}}
+    uv run dutch-pdf-ocr-poc {{args}}
 
 # Remove temporary files
 [group('lifecycle')]

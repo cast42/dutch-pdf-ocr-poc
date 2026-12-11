@@ -1,6 +1,6 @@
 [project]
-site_name = "python-minimal-boilerplate"
-site_description = "Modern minimal boilerplate for a Python project"
+site_name = "dutch-pdf-ocr-poc"
+site_description = "CPU-only proof of concept for converting Dutch PDFs to Markdown"
 site_author = "Your Name"
 copyright = "Copyright &copy; 2026 The authors"
 nav = [{ "Home" = "index.md" }]
@@ -16,7 +16,7 @@ features = [
 
 # Zensical discovers modules and adds reference pages without an extra MkDocs plugin.
 [project.plugins.api-autonav]
-modules = ["src/python_minimal_boilerplate"]
+modules = ["src/dutch_pdf_ocr_poc"]
 
 [project.plugins.mkdocstrings.handlers.python]
 inventories = ["https://docs.python.org/3/objects.inv"]
