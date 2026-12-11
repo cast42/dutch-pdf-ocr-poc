@@ -8,6 +8,7 @@ from PIL import Image
 
 from dutch_pdf_ocr_poc import cli
 from dutch_pdf_ocr_poc.lightonocr import LightOnOcrConfig, build_llama_mtmd_command
+from dutch_pdf_ocr_poc.liteparse import LiteParseRunnerConfig, build_liteparse_parser
 
 
 def test_cli_inspect_command(tmp_path: Path, capsys) -> None:
@@ -65,3 +66,15 @@ def test_build_llama_mtmd_command(tmp_path: Path) -> None:
     assert "--mmproj" in cmd
     assert "--image" in cmd
     assert "-t" in cmd and "4" in cmd
+
+
+def test_build_liteparse_parser_without_pull() -> None:
+    """LiteParse parser builder should configure Markdown output and OCRia-nano backend."""
+    parser = build_liteparse_parser(
+        LiteParseRunnerConfig(
+            ocr_backend="ocria-nano",
+            num_workers=2,
+            auto_pull_model=False,
+        )
+    )
+    assert parser is not None

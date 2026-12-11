@@ -10,6 +10,7 @@ The package in `src/dutch_pdf_ocr_poc/` provides:
 - **Baseline OCR** ([`tesseract`][dutch_pdf_ocr_poc.tesseract]): `pytesseract` runner configured for `nld+eng`.
 - **Track A** ([`docling`][dutch_pdf_ocr_poc.docling]): CPU Docling + RapidOCR (`onnxruntime`) with `TableFormer` fast/accurate modes.
 - **Track B** ([`lightonocr`][dutch_pdf_ocr_poc.lightonocr]): `llama-mtmd-cli` runner for quantized `lightonai/LightOnOCR-3-0.8B` GGUF weights.
+- **Track C** ([`liteparse`][dutch_pdf_ocr_poc.liteparse]): local CPU `LiteParse` + `OCRia-nano` runner.
 - **Evaluation** ([`evaluate`][dutch_pdf_ocr_poc.evaluate]): CER/WER, Dutch diacritic/currency/decimal checks, Markdown structure counts, latency percentiles, and peak RSS.
 - **CLI** ([`cli.main`][dutch_pdf_ocr_poc.cli.main]): unified `dutch-pdf-ocr-poc` command invocable via `just run`.
 

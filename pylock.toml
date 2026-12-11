@@ -497,6 +497,21 @@ sdist = { url = "https://files.pythonhosted.org/packages/88/db/336c38300e4458275
 wheels = [{ url = "https://files.pythonhosted.org/packages/07/30/b8bcfb01a2514cb7554a048ed52883de276e66d757c3cc535a3c29eb9e98/latex2mathml-3.81.1-py3-none-any.whl", upload-time = 2026-09-07T19:55:09Z, size = 79159, hashes = { sha256 = "c337668441b71c819b6733905a8058ba9a9d767bae11a0c5fdacb3aff31361bd" } }]
 
 [[packages]]
+name = "liteparse"
+version = "2.22.0"
+index = "https://pypi.org/simple"
+sdist = { url = "https://files.pythonhosted.org/packages/13/1b/70be05821061ac76d715c8faa2c9c713c5da779a0d8c6b068a1ac75750cd/liteparse-2.22.0.tar.gz", upload-time = 2026-12-04T02:59:10Z, size = 950567, hashes = { sha256 = "de838691fcb8cc031dc882595c933471738f5dc0268dd44df6a041025652deeb" } }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/97/72/74996a6189530ea277051712d8f7065978f2b9da829afd24010278ae9c61/liteparse-2.22.0-cp310-abi3-macosx_10_12_x86_64.whl", upload-time = 2026-12-04T02:58:51Z, size = 13379084, hashes = { sha256 = "9112a9d49efd58f825bfc7c0e9930f7f376abb71c969fc2de104138d88a36aa5" } },
+    { url = "https://files.pythonhosted.org/packages/d4/fc/959ffa7996a03a06bd218917ab12df8fcb55ae7301f09d229bddbe8bc77c/liteparse-2.22.0-cp310-abi3-macosx_11_0_arm64.whl", upload-time = 2026-12-04T02:58:54Z, size = 12664236, hashes = { sha256 = "927073f428bf2a0def99ee863733042f80e037f5d251fb7f507223050afb9960" } },
+    { url = "https://files.pythonhosted.org/packages/92/39/fec9cf93b3a3b2b0928b65c6b6669cdd0e238e3ac8e10e24dd52ecf5a430/liteparse-2.22.0-cp310-abi3-manylinux_2_28_aarch64.whl", upload-time = 2026-12-04T02:58:57Z, size = 14034288, hashes = { sha256 = "5b7578df8200028edf06fdf9656d618bf77f187ec1c969cf2d3053e75d16a0fd" } },
+    { url = "https://files.pythonhosted.org/packages/13/d3/7fe19ea20ee930379d3e64a00b31b91d85d439ed93cb2de4cd09cc366690/liteparse-2.22.0-cp310-abi3-manylinux_2_28_x86_64.whl", upload-time = 2026-12-04T02:59:00Z, size = 14392358, hashes = { sha256 = "d4597e804943cd3494b34cd17652e8f09c4820f063f698795b197f3b76a73393" } },
+    { url = "https://files.pythonhosted.org/packages/55/11/6c4aa04bc67f5acf1bc03fb817d44d3935488c5046771edd76ffcf3e2dd7/liteparse-2.22.0-cp310-abi3-musllinux_1_2_x86_64.whl", upload-time = 2026-12-04T02:59:03Z, size = 17554057, hashes = { sha256 = "b560ea405f5d15bbe9f886f4c3668108beef84df90b123c0d2514b6f8af699bb" } },
+    { url = "https://files.pythonhosted.org/packages/f5/df/0cc75cc7c8b4ee5dca024b3e7c533b3a162340d198005cc87bd397c74ac8/liteparse-2.22.0-cp310-abi3-win_amd64.whl", upload-time = 2026-12-04T02:59:06Z, size = 12786599, hashes = { sha256 = "d592416531f582864a62c45b83b66f8e69115aeabe8d73eabfa36df42520763d" } },
+    { url = "https://files.pythonhosted.org/packages/fb/55/ddbe4b07a77dc757270d1180c6547a743ee618f4f92feb6afa9b3963cd47/liteparse-2.22.0-cp310-abi3-win_arm64.whl", upload-time = 2026-12-04T02:59:08Z, size = 12027719, hashes = { sha256 = "fcb8dfe61cf2e6ed7f414986f0264477d29d9584a0bdc43c8050593e0318f128" } },
+]
+
+[[packages]]
 name = "lxml"
 version = "6.2.1"
 index = "https://pypi.org/simple"
