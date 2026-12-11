@@ -208,3 +208,8 @@ marimo/_lsp/
 __marimo__/
 
 .DS_Store
+
+# PoC generated outputs and local model weights
+outputs/
+models/
+*.gguf
