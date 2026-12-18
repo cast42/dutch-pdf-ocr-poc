@@ -7,6 +7,7 @@ from pathlib import Path
 from PIL import Image
 
 from dutch_pdf_ocr_poc import cli
+from dutch_pdf_ocr_poc.kreuzberg import KreuzbergRunnerConfig, build_kreuzberg_config
 from dutch_pdf_ocr_poc.lightonocr import LightOnOcrConfig, build_llama_mtmd_command
 from dutch_pdf_ocr_poc.liteparse import LiteParseRunnerConfig, build_liteparse_parser
 
@@ -78,3 +79,9 @@ def test_build_liteparse_parser_without_pull() -> None:
         )
     )
     assert parser is not None
+
+
+def test_build_kreuzberg_config() -> None:
+    """Kreuzberg config builder should configure Markdown output and OCR backend."""
+    cfg = build_kreuzberg_config(KreuzbergRunnerConfig(ocr_backend="paddle-ocr", language="nld+eng", force_ocr=True))
+    assert cfg is not None

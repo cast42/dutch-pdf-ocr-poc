@@ -8,8 +8,10 @@ from pathlib import Path
 
 from dutch_pdf_ocr_poc.docling import DoclingConfig, run_docling_pdf
 from dutch_pdf_ocr_poc.evaluate import RunResult, evaluate_directory, format_comparison_table
+from dutch_pdf_ocr_poc.kreuzberg import KreuzbergRunnerConfig, run_kreuzberg_pdf
 from dutch_pdf_ocr_poc.lightonocr import LightOnOcrConfig, run_lightonocr_pdf
 from dutch_pdf_ocr_poc.liteparse import LiteParseRunnerConfig, run_liteparse_pdf
+from dutch_pdf_ocr_poc.pdf_inspector_runner import PdfInspectorRunnerConfig, run_pdf_inspector_pdf
 from dutch_pdf_ocr_poc.pdf_loader import inspect_pdf
 from dutch_pdf_ocr_poc.tesseract import TesseractConfig, run_tesseract_pdf
 
@@ -116,6 +118,34 @@ def build_parser() -> argparse.ArgumentParser:
         help="Do not automatically download the ocria-nano model package if missing.",
     )
 
+    kb_parser = subparsers.add_parser("kreuzberg", help="Run Track D: Kreuzberg (Rust) PDF-to-Markdown on CPU.")
+    kb_parser.add_argument("input_path", type=Path, help="Path to a PDF file or directory of PDFs.")
+    kb_parser.add_argument("--output-dir", type=Path, default=Path("outputs/kreuzberg"))
+    kb_parser.add_argument(
+        "--ocr-backend",
+        choices=("tesseract", "paddle-ocr"),
+        default="tesseract",
+        help="Kreuzberg OCR backend for scanned pages (default: tesseract).",
+    )
+    kb_parser.add_argument("--lang", default="nld+eng", help="OCR language specification.")
+    kb_parser.add_argument(
+        "--force-ocr",
+        action="store_true",
+        help="Force OCR even when native PDF text exists.",
+    )
+
+    pi_parser = subparsers.add_parser(
+        "pdf-inspector",
+        help="Run Track E: Firecrawl pdf-inspector (Rust) PDF-to-Markdown on CPU.",
+    )
+    pi_parser.add_argument("input_path", type=Path, help="Path to a PDF file or directory of PDFs.")
+    pi_parser.add_argument("--output-dir", type=Path, default=Path("outputs/pdf-inspector"))
+    pi_parser.add_argument(
+        "--compact",
+        action="store_true",
+        help="Trim trailing whitespace per line in the generated Markdown.",
+    )
+
     eval_parser = subparsers.add_parser("evaluate", help="Compare generated Markdown against ground truth.")
     eval_parser.add_argument("--ground-truth", type=Path, default=Path("data/ground_truth_md"))
     eval_parser.add_argument("--outputs", type=Path, default=Path("outputs"))
@@ -191,6 +221,31 @@ def main(argv: list[str] | None = None) -> int:
             md_path, _ = _write_run_outputs(result, args.output_dir)
             print(
                 f"[liteparse] {pdf_path.name} -> {md_path} ({result.total_seconds:.2f}s, {result.peak_rss_mb:.1f} MB)"
+            )
+        return 0
+
+    if args.command == "kreuzberg":
+        cfg = KreuzbergRunnerConfig(
+            ocr_backend=args.ocr_backend,
+            language=args.lang,
+            force_ocr=args.force_ocr,
+        )
+        for pdf_path in _collect_pdfs(args.input_path):
+            result = run_kreuzberg_pdf(pdf_path, config=cfg)
+            md_path, _ = _write_run_outputs(result, args.output_dir)
+            print(
+                f"[kreuzberg] {pdf_path.name} -> {md_path} ({result.total_seconds:.2f}s, {result.peak_rss_mb:.1f} MB)"
+            )
+        return 0
+
+    if args.command == "pdf-inspector":
+        cfg = PdfInspectorRunnerConfig(compact=args.compact)
+        for pdf_path in _collect_pdfs(args.input_path):
+            result = run_pdf_inspector_pdf(pdf_path, config=cfg)
+            md_path, _ = _write_run_outputs(result, args.output_dir)
+            print(
+                f"[pdf-inspector] {pdf_path.name} -> {md_path} "
+                f"({result.total_seconds:.2f}s, {result.peak_rss_mb:.1f} MB)"
             )
         return 0
 
