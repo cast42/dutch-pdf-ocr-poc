@@ -1,4 +1,4 @@
-# Factsheet — SportKompas
+# Factsheet SportKompas
 
 **SPORT. VLAANDEREN**
 
