@@ -15,6 +15,12 @@ Written before any PDF of the sample went through pdf-inspector or the router.
 
 Pilot labels: 2076061 pages 1 and 2 simple; 2076099 pages 1 and 2 simple, pages 3 and 4 table; 2076339 pages 1 and 2 simple.
 
+Sample labels (320 pages, seen as small page images):
+
+- **Table (8 pages):** 2137340 pages 3, 4 and 5; 2147617 page 2; 2372983 pages 2 and 3; 2395825 pages 4 and 5.
+- **Columns:** none.
+- **Simple (312 pages):** all other pages. This includes 12 contents pages with page numbers on the right (2075661 page 2; 2115934 page 2; 2135344 pages 2 to 4; 2380102 pages 2 to 6; 2386561 pages 2 and 3), which are reported separately because the choice is debatable.
+
 ## Sample list
 
 | Type | PDF |
