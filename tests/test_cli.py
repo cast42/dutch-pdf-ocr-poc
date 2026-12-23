@@ -67,6 +67,13 @@ def test_build_llama_mtmd_command(tmp_path: Path) -> None:
     assert "--mmproj" in cmd
     assert "--image" in cmd
     assert "-t" in cmd and "4" in cmd
+    assert cmd[cmd.index("--device") + 1] == "none"
+    assert "--no-mmproj-offload" in cmd
+
+    cfg.use_gpu = True
+    gpu_cmd = build_llama_mtmd_command(cfg, tmp_path / "page_0000.png")
+    assert "--device" not in gpu_cmd
+    assert "--no-mmproj-offload" not in gpu_cmd
 
 
 def test_build_liteparse_parser_without_pull() -> None:

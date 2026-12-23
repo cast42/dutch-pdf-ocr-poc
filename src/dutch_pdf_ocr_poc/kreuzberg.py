@@ -6,6 +6,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
+import pypdfium2 as pdfium
 from kreuzberg import ExtractionConfig, OcrConfig, extract_file_sync
 
 from dutch_pdf_ocr_poc.evaluate import RunResult, current_rss_mb
@@ -35,6 +36,15 @@ def build_kreuzberg_config(config: KreuzbergRunnerConfig | None = None) -> Extra
     )
 
 
+def _count_pdf_pages(pdf_path: Path) -> int:
+    """Count pages in the PDF itself, because Kreuzberg reports one page for image-only PDFs."""
+    doc = pdfium.PdfDocument(str(pdf_path))
+    try:
+        return max(len(doc), 1)
+    finally:
+        doc.close()
+
+
 def run_kreuzberg_pdf(pdf_path: Path, config: KreuzbergRunnerConfig | None = None) -> RunResult:
     """Convert a PDF to Markdown using Kreuzberg on CPU."""
     total_start = time.perf_counter()
@@ -50,7 +60,7 @@ def run_kreuzberg_pdf(pdf_path: Path, config: KreuzbergRunnerConfig | None = Non
     extract_seconds = time.perf_counter() - extract_start
     peak_rss = max(peak_rss, current_rss_mb())
 
-    page_count = max(extracted.get_page_count(), 1)
+    page_count = _count_pdf_pages(pdf_path)
     per_page_latency = extract_seconds / page_count
     page_latencies = [per_page_latency] * page_count
     total_seconds = time.perf_counter() - total_start
@@ -67,4 +77,5 @@ def run_kreuzberg_pdf(pdf_path: Path, config: KreuzbergRunnerConfig | None = Non
         page_latencies_s=page_latencies,
         total_seconds=total_seconds,
         peak_rss_mb=peak_rss,
+        latencies_averaged=True,
     )

@@ -13,6 +13,8 @@ from dutch_pdf_ocr_poc.lightonocr import LightOnOcrConfig, run_lightonocr_pdf
 from dutch_pdf_ocr_poc.liteparse import LiteParseRunnerConfig, run_liteparse_pdf
 from dutch_pdf_ocr_poc.pdf_inspector_runner import PdfInspectorRunnerConfig, run_pdf_inspector_pdf
 from dutch_pdf_ocr_poc.pdf_loader import inspect_pdf
+from dutch_pdf_ocr_poc.pleias import PLEIAS_REVISION, PleiasConfig, run_pleias_pdf
+from dutch_pdf_ocr_poc.rasterize import rasterize_pdf
 from dutch_pdf_ocr_poc.tesseract import TesseractConfig, run_tesseract_pdf
 
 
@@ -96,6 +98,11 @@ def build_parser() -> argparse.ArgumentParser:
     vlm_parser.add_argument("--cli-binary", default="llama-mtmd-cli", help="llama.cpp multimodal CLI binary.")
     vlm_parser.add_argument("--max-edge", type=int, default=1540, help="Max rendered edge in pixels.")
     vlm_parser.add_argument("--threads", type=int, default=None, help="CPU thread count for llama-mtmd-cli.")
+    vlm_parser.add_argument(
+        "--gpu",
+        action="store_true",
+        help="Let llama.cpp offload to the GPU; do not compare these timings with CPU runs.",
+    )
 
     lp_parser = subparsers.add_parser("liteparse", help="Run Track C: LiteParse + OCRia-nano on CPU.")
     lp_parser.add_argument("input_path", type=Path, help="Path to a PDF file or directory of PDFs.")
@@ -145,6 +152,29 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Trim trailing whitespace per line in the generated Markdown.",
     )
+
+    pleias_parser = subparsers.add_parser("pleias", help="Run Track F: Pleias-OCR (28M ONNX) on CPU.")
+    pleias_parser.add_argument("input_path", type=Path, help="Path to a PDF file or directory of PDFs.")
+    pleias_parser.add_argument("--output-dir", type=Path, default=Path("outputs/pleias"))
+    pleias_parser.add_argument("--revision", default=PLEIAS_REVISION, help="Full Hugging Face commit SHA to load.")
+    pleias_parser.add_argument("--max-edge", type=int, default=2048, help="Max rendered edge in pixels.")
+    pleias_parser.add_argument("--scale", type=float, default=2.5, help="Render scale before the max-edge cap.")
+    pleias_parser.add_argument(
+        "--threads",
+        type=int,
+        default=None,
+        help="Override CPU thread count (defaults to OMP_NUM_THREADS or 4).",
+    )
+    pleias_parser.add_argument(
+        "--include-furniture",
+        action="store_true",
+        help="Keep running headers, footers, and page numbers in the Markdown.",
+    )
+
+    raster_parser = subparsers.add_parser("rasterize", help="Write image-only copies of PDFs without a text layer.")
+    raster_parser.add_argument("input_path", type=Path, help="Path to a PDF file or directory of PDFs.")
+    raster_parser.add_argument("--output-dir", type=Path, default=Path("data/input_pdfs_raster"))
+    raster_parser.add_argument("--dpi", type=int, default=200, help="Render resolution (default: 200).")
 
     eval_parser = subparsers.add_parser("evaluate", help="Compare generated Markdown against ground truth.")
     eval_parser.add_argument("--ground-truth", type=Path, default=Path("data/ground_truth_md"))
@@ -200,6 +230,7 @@ def main(argv: list[str] | None = None) -> int:
             cli_binary=args.cli_binary,
             max_edge=args.max_edge,
             threads=args.threads,
+            use_gpu=args.gpu,
         )
         for pdf_path in _collect_pdfs(args.input_path):
             result = run_lightonocr_pdf(pdf_path, config=cfg)
@@ -247,6 +278,27 @@ def main(argv: list[str] | None = None) -> int:
                 f"[pdf-inspector] {pdf_path.name} -> {md_path} "
                 f"({result.total_seconds:.2f}s, {result.peak_rss_mb:.1f} MB)"
             )
+        return 0
+
+    if args.command == "pleias":
+        cfg = PleiasConfig(
+            revision=args.revision,
+            threads=args.threads,
+            max_edge=args.max_edge,
+            scale=args.scale,
+            include_furniture=args.include_furniture,
+        )
+        for pdf_path in _collect_pdfs(args.input_path):
+            result = run_pleias_pdf(pdf_path, config=cfg)
+            md_path, _ = _write_run_outputs(result, args.output_dir)
+            print(f"[pleias] {pdf_path.name} -> {md_path} ({result.total_seconds:.2f}s, {result.peak_rss_mb:.1f} MB)")
+        return 0
+
+    if args.command == "rasterize":
+        for pdf_path in _collect_pdfs(args.input_path):
+            output_path = args.output_dir / pdf_path.name
+            page_count = rasterize_pdf(pdf_path, output_path, dpi=args.dpi)
+            print(f"[rasterize] {pdf_path.name} -> {output_path} ({page_count} image-only pages at {args.dpi} DPI)")
         return 0
 
     if args.command == "evaluate":

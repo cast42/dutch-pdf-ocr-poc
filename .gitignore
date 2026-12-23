@@ -211,5 +211,7 @@ __marimo__/
 
 # PoC generated outputs and local model weights
 outputs/
+outputs-raster/
+data/input_pdfs_raster/
 models/
 *.gguf

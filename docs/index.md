@@ -12,8 +12,15 @@ The package in `src/dutch_pdf_ocr_poc/` provides:
 - **Track B** ([`lightonocr`][dutch_pdf_ocr_poc.lightonocr]): `llama-mtmd-cli` runner for quantized `lightonai/LightOnOCR-3-0.8B` GGUF weights.
 - **Track C** ([`liteparse`][dutch_pdf_ocr_poc.liteparse]): local CPU `LiteParse` + `OCRia-nano` runner.
 - **Track D** ([`kreuzberg`][dutch_pdf_ocr_poc.kreuzberg]): Rust-backed `Kreuzberg` PDF-to-Markdown runner.
-- **Evaluation** ([`evaluate`][dutch_pdf_ocr_poc.evaluate]): CER/WER, Dutch diacritic/currency/decimal checks, Markdown structure counts, latency percentiles, and peak RSS.
+- **Track E** ([`pdf_inspector_runner`][dutch_pdf_ocr_poc.pdf_inspector_runner]): Rust-backed native-text extraction with `pdf-inspector`.
+- **Track F** ([`pleias`][dutch_pdf_ocr_poc.pleias]): Pleias-OCR (28M ONNX) on CPU, loaded from a pinned and reviewed commit.
+- **Raster condition** ([`rasterize`][dutch_pdf_ocr_poc.rasterize]): image-only PDF copies for comparing OCR without a text layer.
+- **Evaluation** ([`evaluate`][dutch_pdf_ocr_poc.evaluate]): CER/WER, text CER/WER without Markdown and table syntax, Dutch diacritic/currency/decimal checks, Markdown structure counts, latency percentiles, and peak RSS.
 - **CLI** ([`cli.main`][dutch_pdf_ocr_poc.cli.main]): unified `dutch-pdf-ocr-poc` command invocable via `just run`.
+
+## Experiments
+
+- [Pleias-OCR on CPU](pleias-ocr-experiment.md): native and raster comparison with all other pipelines.
 
 ## Common Commands
 

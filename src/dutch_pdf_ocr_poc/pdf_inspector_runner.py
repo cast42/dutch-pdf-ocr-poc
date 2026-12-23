@@ -52,4 +52,5 @@ def run_pdf_inspector_pdf(pdf_path: Path, config: PdfInspectorRunnerConfig | Non
         page_latencies_s=page_latencies,
         total_seconds=total_seconds,
         peak_rss_mb=peak_rss,
+        latencies_averaged=True,
     )

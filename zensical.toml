@@ -3,7 +3,10 @@ site_name = "dutch-pdf-ocr-poc"
 site_description = "CPU-only proof of concept for converting Dutch PDFs to Markdown"
 site_author = "Your Name"
 copyright = "Copyright &copy; 2026 The authors"
-nav = [{ "Home" = "index.md" }]
+nav = [
+    { "Home" = "index.md" },
+    { "Pleias-OCR experiment" = "pleias-ocr-experiment.md" },
+]
 
 [project.theme]
 language = "en"

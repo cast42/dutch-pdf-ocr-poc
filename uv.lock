@@ -451,9 +451,11 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "docling" },
+    { name = "huggingface-hub" },
     { name = "jiwer" },
     { name = "kreuzberg" },
     { name = "liteparse" },
+    { name = "numpy" },
     { name = "onnxruntime" },
     { name = "pdf-inspector" },
     { name = "pillow" },
@@ -476,9 +478,11 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "docling", specifier = ">=2.156.0" },
+    { name = "huggingface-hub", specifier = ">=2.6.0" },
     { name = "jiwer", specifier = ">=4.0.0" },
     { name = "kreuzberg", specifier = ">=4.10.4" },
     { name = "liteparse", specifier = ">=2.22.0" },
+    { name = "numpy", specifier = ">=2.5.5" },
     { name = "onnxruntime", specifier = ">=1.32.0" },
     { name = "pdf-inspector", specifier = ">=1.27.2" },
     { name = "pillow", specifier = ">=13.0.0" },

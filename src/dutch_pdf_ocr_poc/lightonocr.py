@@ -1,4 +1,4 @@
-"""Track B runner for LightOnOCR-3-0.8B via llama.cpp (llama-mtmd-cli) on CPU."""
+"""Track B runner for LightOnOCR-3-0.8B via llama.cpp (llama-mtmd-cli), on CPU unless a GPU is requested."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ DEFAULT_PROMPT = (
 
 @dataclass(slots=True)
 class LightOnOcrConfig:
-    """Configuration for running LightOnOCR-3-0.8B with llama-mtmd-cli on CPU."""
+    """Configuration for running LightOnOCR-3-0.8B with llama-mtmd-cli."""
 
     model_path: Path
     mmproj_path: Path
@@ -32,6 +32,7 @@ class LightOnOcrConfig:
     threads: int | None = None
     max_tokens: int = 2048
     prompt: str = DEFAULT_PROMPT
+    use_gpu: bool = False
     extra_args: list[str] = field(default_factory=list)
 
 
@@ -58,6 +59,9 @@ def build_llama_mtmd_command(config: LightOnOcrConfig, image_path: Path) -> list
         "--temp",
         "0.0",
     ]
+    if not config.use_gpu:
+        # llama.cpp offloads to a GPU by default, which would break the CPU-only comparison.
+        cmd.extend(["--device", "none", "--no-mmproj-offload"])
     if threads is not None and threads > 0:
         cmd.extend(["-t", str(threads)])
     cmd.extend(config.extra_args)

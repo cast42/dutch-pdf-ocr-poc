@@ -30,6 +30,8 @@ repos:
     hooks:
       - id: uv-audit
         name: uv audit
-        entry: uv audit --locked
+        # GHSA-rr9w-vmjp-9cg9 (Pillow ImageMath) has no fix yet, and this project does not use ImageMath.
+        # The exception ends by itself once a fixed Pillow is released.
+        entry: uv audit --locked --ignore-until-fixed GHSA-rr9w-vmjp-9cg9
         language: system
         pass_filenames: false

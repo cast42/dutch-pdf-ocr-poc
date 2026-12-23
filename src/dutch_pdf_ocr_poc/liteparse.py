@@ -92,4 +92,5 @@ def run_liteparse_pdf(pdf_path: Path, config: LiteParseRunnerConfig | None = Non
         page_latencies_s=page_latencies,
         total_seconds=total_seconds,
         peak_rss_mb=peak_rss,
+        latencies_averaged=True,
     )
