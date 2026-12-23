@@ -1,6 +1,6 @@
 # BODEMVERDICHTING BIJ GRASLAND
 
-**B3W — Begeleidingsdienst voor Betere Bodem en Waterkwaliteit**
+**B3W Begeleidingsdienst voor Betere Bodem en Waterkwaliteit**
 
 Bodemverdichting is een vorm van structuurbederf die ontstaat als de draagkracht van de bodem wordt overschreden en de bodem wordt samengedrukt en/of vervormd. Het gevolg? Grote continue poriën verdwijnen, de waterhuishouding wordt verstoord en wortelgroei wordt bemoeilijkt.
 
@@ -91,7 +91,7 @@ Raadpleeg het boekje ‘Zelf je bodem testen’ voor een uitgebreide handleiding
 - **Problematische bodemverdichting** → **> 70% ingezaaide plantensoorten of productieve grassoorten?**
   - **Nee** → **Scheuren** (ploegen) en herinzaaien grasland
   - **Ja** → **Diepte verdichte bodemlagen?**
-    - **>10 cm** → **Diepwoelen** — Rekening houden met extra risico’s bij leem- en kleibodems
+    - **>10 cm** → **Diepwoelen** Rekening houden met extra risico’s bij leem- en kleibodems
     - **0-10 cm** → **Oppervlakkige graslandbeluchting**
 
 Meer over **bodemverichting opheffen bij grasland** vind je in deze infofiche.

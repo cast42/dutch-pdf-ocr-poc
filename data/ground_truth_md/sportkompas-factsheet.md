@@ -100,25 +100,25 @@ SportKompas geeft de resultaten van de I DO-test (fysieke vaardigheden) en de I 
 
 De top-7 uit de I DO-test (motorische vaardigheden) was:
 
-1. Rope skipping
-2. Voetbal
-3. Kunstschaatsen
-4. Basketbal
-5. Ritmische gymnastiek
-6. Trampoline
-7. Atletiek (hardlopen)
+Rope skipping
+Voetbal
+Kunstschaatsen
+Basketbal
+Ritmische gymnastiek
+Trampoline
+Atletiek (hardlopen)
 
 ---
 
 De top-7 uit de I LIKE-test (beweegvoorkeur) was:
 
-1. Tennis
-2. Voetbal
-3. Tafeltennis
-4. Rugby
-5. Badminton
-6. Korfbal
-7. Padel
+Tennis
+Voetbal
+Tafeltennis
+Rugby
+Badminton
+Korfbal
+Padel
 
 ---
 

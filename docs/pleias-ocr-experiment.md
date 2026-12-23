@@ -1,19 +1,19 @@
 # Pleias-OCR on CPU
 
-Experiment of 23 December 2026. Question: should [Pleias-OCR](https://huggingface.co/PleIAs/Pleias-OCR) (base model, 28.3M parameters, MIT) replace LiteParse for OCR, or challenge Docling, on Dutch PDFs without a GPU?
+Experiment of 23 December 2026, run again the same day after corrections to the ground truth. Question: should [Pleias-OCR](https://huggingface.co/PleIAs/Pleias-OCR) (base model, 28.3M parameters, MIT) replace LiteParse for OCR, or challenge Docling, on Dutch PDFs without a GPU?
 
 ## Verdict
 
-**The current recommendation stands.** Pleias meets neither rule on the raster PDFs. It is fast and has the lowest text WER of all CPU pipelines on B3W, but on SportKompas it loses two of the three tables, drops section headings and mixes up columns.
+**The current recommendation stands.** Pleias meets neither rule on the raster PDFs. It is fast and has the lowest text WER of all CPU pipelines on B3W, but on SportKompas it loses two of the three tables, drops section headings and mixes up columns. The corrected ground truth moves every text WER by less than 0.01 and does not change the outcome of any rule.
 
 The rules were fixed before any Pleias output was scored:
 
 | Rule | Requirement | B3W | SportKompas | Met |
 | :--- | :--- | :--- | :--- | :---: |
-| Replace LiteParse | Text WER lower than LiteParse on both PDFs | 0.138 vs. 0.311 | 0.284 vs. 0.104 | no |
+| Replace LiteParse | Text WER lower than LiteParse on both PDFs | 0.135 vs. 0.309 | 0.282 vs. 0.096 | no |
 | | Diacritic recall at least 99% | 100% | 80% | no |
 | | Median time at most 0.5 s/page | 0.33 | 0.25 | yes |
-| Challenge Docling | Text WER within 0.02 of Docling, or better, on both PDFs | 0.138 vs. 0.321 | 0.284 vs. 0.143 | no |
+| Challenge Docling | Text WER within 0.02 of Docling, or better, on both PDFs | 0.135 vs. 0.319 | 0.282 vs. 0.135 | no |
 | | SportKompas table cells correct on manual inspection | not applicable | 94 of 245 cells | no |
 
 Ten pages from two PDFs can't support a general claim about these tools. They only show how the tools behave on these two documents.
@@ -24,18 +24,18 @@ Every page is an image, so all pipelines read pixels. These are clean 200 DPI re
 
 | Pipeline | PDF | Text WER | Text CER | WER | CER | Diacritics | Load (s) | Median (s/page) | P95 (s/page) | Total (s/page) | Peak RSS (MB) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| docling | B3W | 0.321 | 0.278 | 0.344 | 0.293 | 100% | 0.09 | 2.98 (avg) | n/a | 3.03 | 2473 |
-| docling | SportKompas | 0.143 | 0.139 | 0.190 | 0.188 | 80% | 0.09 | 1.23 (avg) | n/a | 1.24 | 2763 |
-| kreuzberg | B3W | 0.533 | 0.456 | 0.555 | 0.466 | 50% | 0.00 | 0.74 (avg) | n/a | 0.74 | 1355 |
-| kreuzberg | SportKompas | 0.353 | 0.273 | 0.469 | 0.330 | 40% | 0.00 | 0.25 (avg) | n/a | 0.25 | 2346 |
-| liteparse | B3W | 0.311 | 0.212 | 0.370 | 0.230 | 100% | 0.00 | 0.53 (avg) | n/a | 0.53 | 1395 |
-| liteparse | SportKompas | 0.104 | 0.088 | 0.252 | 0.200 | 100% | 0.00 | 0.19 (avg) | n/a | 0.19 | 1864 |
-| pleias | B3W | 0.138 | 0.104 | 0.215 | 0.133 | 100% | 0.09 | 0.33 | 0.35 | 0.39 | 1224 |
-| pleias | SportKompas | 0.284 | 0.237 | 0.510 | 0.439 | 80% | 0.08 | 0.25 | 0.47 | 0.30 | 1494 |
-| pleias-furniture | B3W | 0.138 | 0.104 | 0.215 | 0.133 | 100% | 0.09 | 0.33 | 0.35 | 0.39 | 1223 |
-| pleias-furniture | SportKompas | 0.297 | 0.243 | 0.515 | 0.455 | 80% | 0.08 | 0.24 | 0.46 | 0.30 | 1408 |
-| tesseract | B3W | 0.318 | 0.230 | 0.350 | 0.241 | 100% | 0.00 | 0.74 | 0.81 | 0.76 | 449 |
-| tesseract | SportKompas | 0.333 | 0.288 | 0.491 | 0.355 | 80% | 0.00 | 0.53 | 0.75 | 0.55 | 478 |
+| docling | B3W | 0.319 | 0.278 | 0.342 | 0.293 | 100% | 0.09 | 3.34 (avg) | n/a | 3.38 | 2471 |
+| docling | SportKompas | 0.135 | 0.135 | 0.184 | 0.185 | 80% | 0.09 | 1.24 (avg) | n/a | 1.25 | 2747 |
+| kreuzberg | B3W | 0.531 | 0.455 | 0.554 | 0.466 | 50% | 0.00 | 0.74 (avg) | n/a | 0.74 | 1360 |
+| kreuzberg | SportKompas | 0.353 | 0.272 | 0.469 | 0.330 | 40% | 0.00 | 0.25 (avg) | n/a | 0.25 | 1360 |
+| liteparse | B3W | 0.309 | 0.211 | 0.368 | 0.229 | 100% | 0.00 | 0.54 (avg) | n/a | 0.54 | 1407 |
+| liteparse | SportKompas | 0.096 | 0.084 | 0.247 | 0.198 | 100% | 0.00 | 0.18 (avg) | n/a | 0.18 | 1836 |
+| pleias | B3W | 0.135 | 0.103 | 0.213 | 0.132 | 100% | 0.09 | 0.33 | 0.35 | 0.39 | 1220 |
+| pleias | SportKompas | 0.282 | 0.236 | 0.510 | 0.439 | 80% | 0.08 | 0.25 | 0.47 | 0.30 | 1406 |
+| pleias-furniture | B3W | 0.135 | 0.103 | 0.213 | 0.132 | 100% | 0.09 | 0.33 | 0.35 | 0.39 | 1224 |
+| pleias-furniture | SportKompas | 0.295 | 0.242 | 0.515 | 0.455 | 80% | 0.08 | 0.25 | 0.47 | 0.30 | 1410 |
+| tesseract | B3W | 0.316 | 0.230 | 0.348 | 0.240 | 100% | 0.00 | 0.75 | 0.82 | 0.77 | 448 |
+| tesseract | SportKompas | 0.331 | 0.287 | 0.491 | 0.354 | 80% | 0.00 | 0.54 | 0.76 | 0.57 | 479 |
 
 pdf-inspector is skipped here because it only extracts native text.
 
@@ -45,20 +45,20 @@ These are the original PDFs, which have a text layer. Docling, LiteParse, Kreuzb
 
 | Pipeline | PDF | Text WER | Text CER | WER | CER | Diacritics | Load (s) | Median (s/page) | P95 (s/page) | Total (s/page) | Peak RSS (MB) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| docling | B3W | 0.357 | 0.283 | 0.382 | 0.297 | 100% | 0.09 | 2.03 (avg) | n/a | 2.08 | 1597 |
-| docling | SportKompas | 0.143 | 0.159 | 0.192 | 0.220 | 80% | 0.09 | 0.62 (avg) | n/a | 0.63 | 3440 |
-| kreuzberg | B3W | 0.508 | 0.396 | 0.538 | 0.413 | 100% | 0.00 | 0.03 (avg) | n/a | 0.03 | 395 |
-| kreuzberg | SportKompas | 0.513 | 0.404 | 0.611 | 0.468 | 80% | 0.00 | 0.01 (avg) | n/a | 0.01 | 408 |
-| liteparse | B3W | 0.280 | 0.231 | 0.368 | 0.299 | 100% | 0.00 | 0.18 (avg) | n/a | 0.18 | 633 |
-| liteparse | SportKompas | 0.083 | 0.087 | 0.254 | 0.279 | 100% | 0.00 | 0.22 (avg) | n/a | 0.22 | 2826 |
-| pdf-inspector | B3W | 0.539 | 0.445 | 0.574 | 0.460 | 100% | 0.00 | 0.01 (avg) | n/a | 0.01 | 394 |
-| pdf-inspector | SportKompas | 0.170 | 0.172 | 0.469 | 0.251 | 80% | 0.00 | 0.02 (avg) | n/a | 0.02 | 402 |
-| pleias | B3W | 0.446 | 0.349 | 0.469 | 0.385 | 100% | 0.09 | 0.33 | 0.35 | 0.40 | 1197 |
-| pleias | SportKompas | 0.333 | 0.252 | 0.506 | 0.500 | 80% | 0.07 | 0.24 | 0.44 | 0.28 | 1423 |
-| pleias-furniture | B3W | 0.446 | 0.356 | 0.465 | 0.395 | 100% | 0.09 | 0.33 | 0.35 | 0.40 | 1200 |
-| pleias-furniture | SportKompas | 0.342 | 0.255 | 0.512 | 0.508 | 80% | 0.08 | 0.24 | 0.44 | 0.28 | 1417 |
-| tesseract | B3W | 0.318 | 0.230 | 0.350 | 0.240 | 100% | 0.00 | 0.72 | 0.78 | 0.74 | 463 |
-| tesseract | SportKompas | 0.328 | 0.281 | 0.485 | 0.350 | 80% | 0.00 | 0.51 | 0.70 | 0.52 | 475 |
+| docling | B3W | 0.357 | 0.283 | 0.382 | 0.297 | 100% | 0.09 | 1.89 (avg) | n/a | 1.94 | 1595 |
+| docling | SportKompas | 0.135 | 0.155 | 0.186 | 0.217 | 80% | 0.09 | 0.62 (avg) | n/a | 0.63 | 3467 |
+| kreuzberg | B3W | 0.507 | 0.396 | 0.537 | 0.413 | 100% | 0.00 | 0.03 (avg) | n/a | 0.03 | 395 |
+| kreuzberg | SportKompas | 0.510 | 0.406 | 0.612 | 0.469 | 80% | 0.00 | 0.01 (avg) | n/a | 0.01 | 407 |
+| liteparse | B3W | 0.278 | 0.231 | 0.367 | 0.298 | 100% | 0.00 | 0.18 (avg) | n/a | 0.18 | 630 |
+| liteparse | SportKompas | 0.077 | 0.085 | 0.256 | 0.283 | 100% | 0.00 | 0.22 (avg) | n/a | 0.22 | 2703 |
+| pdf-inspector | B3W | 0.538 | 0.445 | 0.573 | 0.460 | 100% | 0.00 | 0.01 (avg) | n/a | 0.01 | 394 |
+| pdf-inspector | SportKompas | 0.162 | 0.169 | 0.466 | 0.250 | 80% | 0.00 | 0.02 (avg) | n/a | 0.02 | 402 |
+| pleias | B3W | 0.446 | 0.348 | 0.469 | 0.385 | 100% | 0.09 | 0.33 | 0.35 | 0.40 | 1202 |
+| pleias | SportKompas | 0.334 | 0.253 | 0.509 | 0.502 | 80% | 0.08 | 0.24 | 0.45 | 0.29 | 1424 |
+| pleias-furniture | B3W | 0.446 | 0.355 | 0.465 | 0.395 | 100% | 0.09 | 0.33 | 0.35 | 0.40 | 1208 |
+| pleias-furniture | SportKompas | 0.343 | 0.256 | 0.515 | 0.511 | 80% | 0.08 | 0.24 | 0.45 | 0.29 | 1490 |
+| tesseract | B3W | 0.316 | 0.229 | 0.348 | 0.240 | 100% | 0.00 | 0.71 | 0.77 | 0.73 | 463 |
+| tesseract | SportKompas | 0.324 | 0.280 | 0.484 | 0.349 | 80% | 0.00 | 0.50 | 0.69 | 0.51 | 475 |
 
 How to read both tables:
 
@@ -73,22 +73,22 @@ How to read both tables:
 
 | Condition | PDF | Text WER Pleias | Text WER Tesseract | Total Pleias (s/page) | Total Tesseract (s/page) |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| Raster | B3W | 0.138 | 0.318 | 0.39 | 0.76 |
-| Raster | SportKompas | 0.284 | 0.333 | 0.30 | 0.55 |
-| Native | B3W | 0.446 | 0.318 | 0.40 | 0.74 |
-| Native | SportKompas | 0.333 | 0.328 | 0.28 | 0.52 |
+| Raster | B3W | 0.135 | 0.316 | 0.39 | 0.77 |
+| Raster | SportKompas | 0.282 | 0.331 | 0.30 | 0.57 |
+| Native | B3W | 0.446 | 0.316 | 0.40 | 0.73 |
+| Native | SportKompas | 0.334 | 0.324 | 0.29 | 0.51 |
 
 Pleias is almost twice as fast in all four cases. On the raster PDFs it also has the lower text WER on both documents. That is not enough to recommend replacing Tesseract with it:
 
-- **Pleias is less stable.** Both tools only read pixels, so native and raster should score nearly the same. Tesseract does: its text WER changes by less than 0.01. Pleias changes by 0.308 on B3W and 0.049 on SportKompas, and on the native PDFs it is behind Tesseract on both.
-- **The original metrics are mixed.** On raster SportKompas, Pleias has a higher WER (0.510 against 0.491) and CER (0.439 against 0.355) than Tesseract. These metrics also count table and Markdown syntax.
-- **LiteParse is the safer replacement.** It has a lower text WER than Tesseract and is faster on both PDFs in both conditions. On raster B3W the text WER margin is very small: 0.311 against 0.318. On the native PDFs, LiteParse can also use the text layer.
+- **Pleias is less stable.** Both tools only read pixels, so native and raster should score nearly the same. Tesseract does: its text WER changes by less than 0.01. Pleias changes by 0.311 on B3W and 0.052 on SportKompas, and on the native PDFs it is behind Tesseract on both.
+- **The original metrics are mixed.** On raster SportKompas, Pleias has a higher WER (0.510 against 0.491) and CER (0.439 against 0.354) than Tesseract. These metrics also count table and Markdown syntax.
+- **LiteParse is the safer replacement.** It has a lower text WER than Tesseract and is faster on both PDFs in both conditions. On raster B3W the text WER margin is very small: 0.309 against 0.316. On the native PDFs, LiteParse can also use the text layer.
 
 Pleias remains a promising alternative to Tesseract. A test on real scans, with more documents, would be needed to decide.
 
 ## LightOnOCR: GPU only
 
-LightOnOCR is excluded as a candidate to replace Tesseract on CPU. Forced to CPU with 4 threads, it took 54 to 62 seconds per page, against 0.5 to 0.7 seconds for Tesseract. That comes from the warm-up and one measured run over all ten native pages (576 and 588 seconds in total). The remaining CPU runs were stopped, so this is an indication and not a three-run median.
+LightOnOCR is excluded as a candidate to replace Tesseract on CPU. Forced to CPU with 4 threads, it took 54 to 62 seconds per page, against 0.5 to 0.8 seconds for Tesseract. That comes from the first benchmark: the warm-up and one measured run over all ten native pages (576 and 588 seconds in total). The remaining CPU runs were stopped, so this is an indication and not a three-run median. LightOnOCR on CPU was not run again for the corrected ground truth.
 
 The times below were measured on the M4 Pro GPU. **Do not compare them with the CPU tables.**
 
@@ -96,15 +96,15 @@ Native:
 
 | Pipeline | PDF | Text WER | Text CER | WER | CER | Diacritics | Load (s) | Median (s/page) | P95 (s/page) | Total (s/page) | Peak RSS (MB) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| lightonocr-gpu | B3W | 0.126 | 0.118 | 0.158 | 0.196 | 100% | 0.00 | 6.73 | 7.61 | 6.77 | 421 |
-| lightonocr-gpu | SportKompas | 0.413 | 0.386 | 0.603 | 0.667 | 80% | 0.00 | 4.05 | 12.95 | 5.96 | 380 |
+| lightonocr-gpu | B3W | 0.123 | 0.118 | 0.155 | 0.195 | 100% | 0.00 | 6.44 | 7.24 | 6.49 | 414 |
+| lightonocr-gpu | SportKompas | 0.408 | 0.383 | 0.601 | 0.674 | 80% | 0.00 | 4.06 | 12.26 | 5.79 | 377 |
 
 Raster:
 
 | Pipeline | PDF | Text WER | Text CER | WER | CER | Diacritics | Load (s) | Median (s/page) | P95 (s/page) | Total (s/page) | Peak RSS (MB) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| lightonocr-gpu | B3W | 0.128 | 0.118 | 0.159 | 0.195 | 100% | 0.00 | 6.43 | 7.19 | 6.46 | 428 |
-| lightonocr-gpu | SportKompas | 0.413 | 0.386 | 0.602 | 0.481 | 80% | 0.00 | 3.90 | 7.77 | 4.33 | 429 |
+| lightonocr-gpu | B3W | 0.125 | 0.118 | 0.157 | 0.195 | 100% | 0.00 | 6.34 | 7.10 | 6.36 | 414 |
+| lightonocr-gpu | SportKompas | 0.407 | 0.383 | 0.600 | 0.479 | 80% | 0.00 | 3.85 | 7.62 | 4.28 | 309 |
 
 Earlier LightOnOCR timings in this project also used the GPU, because `llama-mtmd-cli` offloads by default. The runner now forces CPU unless `--gpu` is passed.
 
@@ -139,17 +139,42 @@ All from the raster run with default settings.
 
 The diacritics score needs context. SportKompas has only five diacritics in the ground truth, so a single miss gives 80%. Pleias, Docling and Tesseract all miss the same one, in the small map label. In running text, Pleias got every diacritic right. The first rule fails on text WER alone, so this does not decide the verdict.
 
-Pleias is also sensitive to small pixel differences. On B3W its text WER is 0.446 on native renders and 0.138 on raster renders of the same pages, mainly because it orders the two columns differently.
+Pleias is also sensitive to small pixel differences. On B3W its text WER is 0.446 on native renders and 0.135 on raster renders of the same pages, mainly because it orders the two columns differently.
 
-Keeping page furniture does not help overall: raster SportKompas text WER rises from 0.284 to 0.297, although the lost headings come back.
+Keeping page furniture does not help overall: raster SportKompas text WER rises from 0.282 to 0.295, although the lost headings come back.
 
-## Suspected ground-truth issues
+## Ground-truth corrections
 
-The ground truth was not changed. These points affect all pipelines and are worth a manual check:
+The first version of this report listed suspected errors in the ground truth. Lode corrected these by hand:
 
-- SportKompas pages 4 and 5: the two top-7 lists are numbered `1.` to `7.` in the ground truth, but the pages show no numbers.
-- B3W page 2: the flowchart is written as a nested list with added structure, such as the dash before `Rekening houden`. No OCR tool can reproduce that order from the page.
-- B3W page 1: the dash in `B3W — Begeleidingsdienst` is not on the page.
+- SportKompas pages 4 and 5: the numbers `1.` to `7.` are gone from the two top-7 lists, because the pages show no numbers.
+- B3W page 1: the dash in `B3W — Begeleidingsdienst` is gone.
+- B3W page 2: the dash before `Rekening houden` is gone.
+
+The full benchmark was then run again. Every pipeline produced exactly the same Markdown as in the first run, so the score changes below come only from the ground truth. Text WER before and after:
+
+| Condition | Pipeline | B3W before | B3W after | Change | SportKompas before | SportKompas after | Change |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Raster | pleias | 0.138 | 0.135 | -0.0028 | 0.284 | 0.282 | -0.0021 |
+| Raster | liteparse | 0.311 | 0.309 | -0.0023 | 0.104 | 0.096 | -0.0081 |
+| Raster | docling | 0.321 | 0.319 | -0.0022 | 0.143 | 0.135 | -0.0084 |
+| Raster | tesseract | 0.318 | 0.316 | -0.0022 | 0.333 | 0.331 | -0.0016 |
+| Raster | kreuzberg | 0.533 | 0.531 | -0.0015 | 0.353 | 0.353 | 0.0000 |
+| Raster | lightonocr-gpu | 0.128 | 0.125 | -0.0029 | 0.413 | 0.407 | -0.0057 |
+| Native | pleias | 0.446 | 0.446 | -0.0002 | 0.333 | 0.334 | +0.0012 |
+| Native | liteparse | 0.280 | 0.278 | -0.0024 | 0.083 | 0.077 | -0.0062 |
+| Native | docling | 0.357 | 0.357 | -0.0005 | 0.143 | 0.135 | -0.0084 |
+| Native | tesseract | 0.318 | 0.316 | -0.0022 | 0.328 | 0.324 | -0.0031 |
+| Native | kreuzberg | 0.508 | 0.507 | -0.0016 | 0.513 | 0.510 | -0.0034 |
+| Native | pdf-inspector | 0.539 | 0.538 | -0.0015 | 0.170 | 0.162 | -0.0081 |
+| Native | lightonocr-gpu | 0.126 | 0.123 | -0.0029 | 0.413 | 0.408 | -0.0057 |
+
+Almost every score improves slightly. Pleias on native SportKompas gets slightly worse. Diacritic recall and the table cell counts do not change.
+
+Two points were not changed and affect all pipelines alike:
+
+- B3W page 2: the flowchart is still written as a nested list, in an order that is an interpretation of the drawing.
+- SportKompas page 1: the dash in the title `Factsheet — SportKompas` is not on the page.
 
 ## Setup
 
@@ -163,7 +188,7 @@ The ground truth was not changed. These points affect all pipelines and are wort
 | OCR engines | Tesseract 5.5.5 (`nld+eng`), RapidOCR 3.10.0, OCRia-nano 1.5.2 |
 | Packages | docling 2.156.0, liteparse 2.26.0, kreuzberg 4.10.4, pdf-inspector 1.27.2, onnxruntime 1.32.0, pypdfium2 5.15.2, opencv-python-headless 5.1.0.95, numpy 2.5.5, pillow 13.0.0, torch 2.15.0, jiwer 4.0.0 |
 
-Each pipeline had one warm-up run and three measured runs, one pipeline at a time. Timings are medians of the three runs, per page where real page latencies exist. Each run was a new process, and measured runs could not contact Hugging Face. All three runs gave identical Markdown for every pipeline.
+All CPU and GPU results come from the second benchmark, except the LightOnOCR CPU times. Each pipeline had one warm-up run and three measured runs, one pipeline at a time. Timings are medians of the three runs, per page where real page latencies exist. Each run was a new process, and measured runs could not contact Hugging Face. All three runs gave identical Markdown for every pipeline.
 
 Docling ran with `--force-ocr` on the raster PDFs. All other settings are the runners' defaults, and nothing was tuned on these pages.
 
@@ -186,4 +211,4 @@ Text WER still depends on reading order, so a correct text in a different column
 - Thread counts are a request. Kreuzberg and pdf-inspector have no thread option in their runners.
 - Median page times are not measured in the same way. Pleias and Tesseract exclude page rendering, while the averaged pipelines include it. Docling also loads its models during conversion, so its load time looks too low and its page time too high, mostly on the two-page B3W.
 - Peak RSS only covers the Python process. It misses the memory of Tesseract and llama.cpp, which run as separate processes.
-- The Mac was in normal use, with a load average between about 3 and 16. The highest values were during the first pipeline, native Tesseract.
+- The Mac was in normal use, with a load average between about 2 and 8 during the second benchmark.
