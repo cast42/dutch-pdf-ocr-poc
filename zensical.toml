@@ -8,6 +8,7 @@ nav = [
     { "Pleias-OCR experiment" = "pleias-ocr-experiment.md" },
     { "Routed pipeline experiment" = "routed-pipeline-experiment.md" },
     { "Router test on parliament PDFs" = "parliament-router-test.md" },
+    { "Router test on pages with columns" = "column-router-test.md" },
 ]
 
 [project.theme]

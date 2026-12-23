@@ -114,4 +114,4 @@ Same machine, package versions, thread settings and text normalization as the [P
 
 ## Next step
 
-The router was then tested on [20 PDFs from the Flemish Parliament](parliament-router-test.md), which have many simple pages but no columns. How often pdf-inspector misses columns still has to be measured on other documents. An extra column check could be added, but it should be designed and tested on other pages than these ten.
+The router was then tested on [20 PDFs from the Flemish Parliament](parliament-router-test.md), which have many simple pages but no columns. A [test on 15 difficult PDFs with columns](column-router-test.md) then showed that it misses many of them in Dutch factsheets. An extra column check could be added, but it should be designed and tested on other pages than these ten.

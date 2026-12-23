@@ -8,7 +8,7 @@ Written after the runs. **On these documents routing clearly pays off.** The rou
 
 Two points limit this result:
 
-- None of the 320 sampled pages has two text columns. The weakness from the first experiment, missed columns, is therefore **not tested here**.
+- None of the 320 sampled pages has two text columns. The weakness from the first experiment, missed columns, is therefore **not tested here**, but in a [later test](column-router-test.md).
 - In the pilot, one of the two table pages was missed.
 
 ## Routes in the sample

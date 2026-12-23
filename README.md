@@ -85,7 +85,7 @@ just run evaluate --outputs outputs-raster --report outputs-raster/comparison.md
 
 See the [Pleias-OCR experiment](docs/pleias-ocr-experiment.md) for native and raster results on the two test PDFs. Pleias-OCR did not meet the preset rules for replacing LiteParse or challenging Docling.
 
-See the [routed pipeline experiment](docs/routed-pipeline-experiment.md) for pdf-inspector combined with Docling. Routing saved about 10% of the time on the native PDFs, but pdf-inspector missed the columns on two of the three pages it called simple. On [20 PDFs from the Flemish Parliament](docs/parliament-router-test.md), which have no pages with columns, it saved about 63%.
+See the [routed pipeline experiment](docs/routed-pipeline-experiment.md) for pdf-inspector combined with Docling. Routing saved about 10% of the time on the native PDFs, but pdf-inspector missed the columns on two of the three pages it called simple. On [20 PDFs from the Flemish Parliament](docs/parliament-router-test.md), which have no pages with columns, it saved about 63%. On [15 difficult PDFs with columns](docs/column-router-test.md), it wrongly kept 5 of 14 complex Dutch pages and 1 of 25 complex English pages as simple.
 
 ## Development Commands
 
