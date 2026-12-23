@@ -15,6 +15,7 @@ from dutch_pdf_ocr_poc.pdf_inspector_runner import PdfInspectorRunnerConfig, run
 from dutch_pdf_ocr_poc.pdf_loader import inspect_pdf
 from dutch_pdf_ocr_poc.pleias import PLEIAS_REVISION, PleiasConfig, run_pleias_pdf
 from dutch_pdf_ocr_poc.rasterize import rasterize_pdf
+from dutch_pdf_ocr_poc.routed import RoutedConfig, run_routed_pdf
 from dutch_pdf_ocr_poc.tesseract import TesseractConfig, run_tesseract_pdf
 
 
@@ -171,6 +172,25 @@ def build_parser() -> argparse.ArgumentParser:
         help="Keep running headers, footers, and page numbers in the Markdown.",
     )
 
+    routed_parser = subparsers.add_parser(
+        "routed",
+        help="Run pdf-inspector on every page and Docling only on complex or scanned pages.",
+    )
+    routed_parser.add_argument("input_path", type=Path, help="Path to a PDF file or directory of PDFs.")
+    routed_parser.add_argument("--output-dir", type=Path, default=Path("outputs/routed"))
+    routed_parser.add_argument(
+        "--table-mode",
+        choices=("fast", "accurate"),
+        default="fast",
+        help="TableFormer CPU mode for pages that go to Docling.",
+    )
+    routed_parser.add_argument(
+        "--threads",
+        type=int,
+        default=None,
+        help="Override CPU thread count (defaults to OMP_NUM_THREADS or 4).",
+    )
+
     raster_parser = subparsers.add_parser("rasterize", help="Write image-only copies of PDFs without a text layer.")
     raster_parser.add_argument("input_path", type=Path, help="Path to a PDF file or directory of PDFs.")
     raster_parser.add_argument("--output-dir", type=Path, default=Path("data/input_pdfs_raster"))
@@ -292,6 +312,16 @@ def main(argv: list[str] | None = None) -> int:
             result = run_pleias_pdf(pdf_path, config=cfg)
             md_path, _ = _write_run_outputs(result, args.output_dir)
             print(f"[pleias] {pdf_path.name} -> {md_path} ({result.total_seconds:.2f}s, {result.peak_rss_mb:.1f} MB)")
+        return 0
+
+    if args.command == "routed":
+        cfg = RoutedConfig(table_mode=args.table_mode, num_threads=args.threads)
+        for pdf_path in _collect_pdfs(args.input_path):
+            result = run_routed_pdf(pdf_path, config=cfg)
+            md_path, _ = _write_run_outputs(result, args.output_dir)
+            print(f"[routed] {pdf_path.name} -> {md_path} ({result.total_seconds:.2f}s, {result.peak_rss_mb:.1f} MB)")
+            for page in result.page_routes or []:
+                print(f"  page {page['page']}: {page['route']} {page['reasons'] or ''}".rstrip())
         return 0
 
     if args.command == "rasterize":

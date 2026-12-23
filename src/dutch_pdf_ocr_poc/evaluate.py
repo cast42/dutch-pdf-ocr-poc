@@ -70,10 +70,11 @@ class RunResult:
     total_seconds: float
     peak_rss_mb: float
     latencies_averaged: bool = False
+    page_routes: list[dict[str, object]] | None = None
 
     def metrics_dict(self) -> dict[str, object]:
         """Serialize runtime metrics to a JSON-compatible dictionary."""
-        return {
+        metrics: dict[str, object] = {
             "pipeline": self.pipeline,
             "source_pdf": str(self.source_pdf),
             "page_count": self.page_count,
@@ -83,6 +84,9 @@ class RunResult:
             "peak_rss_mb": round(self.peak_rss_mb, 2),
             "latencies_averaged": self.latencies_averaged,
         }
+        if self.page_routes is not None:
+            metrics["page_routes"] = self.page_routes
+        return metrics
 
 
 @dataclass(slots=True)
