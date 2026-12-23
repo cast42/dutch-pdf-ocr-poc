@@ -7,6 +7,7 @@ nav = [
     { "Home" = "index.md" },
     { "Pleias-OCR experiment" = "pleias-ocr-experiment.md" },
     { "Routed pipeline experiment" = "routed-pipeline-experiment.md" },
+    { "Router test on parliament PDFs" = "parliament-router-test.md" },
 ]
 
 [project.theme]

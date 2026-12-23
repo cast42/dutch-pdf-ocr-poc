@@ -23,6 +23,7 @@ The package in `src/dutch_pdf_ocr_poc/` provides:
 
 - [Pleias-OCR on CPU](pleias-ocr-experiment.md): native and raster comparison with all other pipelines.
 - [Routing between pdf-inspector and Docling](routed-pipeline-experiment.md): pdf-inspector for simple pages, Docling for the rest.
+- [Router test on Flemish Parliament questions](parliament-router-test.md): the same router on 20 ordinary Dutch PDFs.
 
 ## Common Commands
 

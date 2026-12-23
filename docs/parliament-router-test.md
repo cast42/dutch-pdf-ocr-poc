@@ -2,6 +2,54 @@
 
 Follow-up to the [routed pipeline experiment](routed-pipeline-experiment.md), on ordinary Dutch documents: public PDFs of parliamentary questions to the Flemish minister of mobility, published by the [Flemish Parliament](https://www.vlaamsparlement.be/).
 
+## Verdict
+
+Written after the runs. **On these documents routing clearly pays off.** The router took about 25 seconds for the 20 PDFs, against about 67 seconds for Docling alone, which is 63% less. It sent all eight table pages of the sample to Docling.
+
+Two points limit this result:
+
+- None of the 320 sampled pages has two text columns. The weakness from the first experiment, missed columns, is therefore **not tested here**.
+- In the pilot, one of the two table pages was missed.
+
+## Routes in the sample
+
+| Label by eye | Pages | Kept from pdf-inspector | Sent to Docling |
+| :--- | ---: | ---: | ---: |
+| Table | 8 | 0 | 8 |
+| Contents page | 12 | 0 | 12 |
+| Other simple page | 300 | 265 | 35 |
+| **Total** | **320** | **265 (83%)** | **55 (17%)** |
+
+The 35 other simple pages went to Docling without need: 34 were flagged as having columns and one as having a table. That costs time, not quality. Twenty-two of them are in one report, 2380102.
+
+In the pilot, 2076099 page 4 was missed. A table continues there from the previous page, with one row left. pdf-inspector kept its text as two list items, so the words are right but the table structure is lost. The other seven pilot pages were routed as labelled.
+
+## Time
+
+Totals include model loading. Written questions are medians of three pairs in alternating order. The spoken reports ran once, because the difference is large, so their times are less certain.
+
+| Documents | PDFs | Pages | Docling alone (s) | Routed (s) |
+| :--- | ---: | ---: | ---: | ---: |
+| Written questions | 15 | 44 | 22.2 | 11.8 |
+| Reports of spoken questions | 5 | 276 | 45.0 | 13.1 |
+
+**Entirely simple documents:** 8 of the 15 written questions. The router needs 0.002 to 0.006 seconds for each, because it never loads Docling. Docling alone needs 0.9 to 1.2 seconds for each, apart from the first document in the process, which takes 3.9 seconds.
+
+**Documents with at least one flagged page:** the other seven written questions show no gain as measured, 11.8 seconds against 11.4 for Docling alone. That comparison is unfair to the router. The first use of Docling in a process costs about 3 seconds extra, and that falls on this group for the router, but on a simple document for Docling alone. The totals in the table do not have this problem.
+
+All five spoken reports have at least one flagged page, if only the contents page. They still gain a lot, because most of their pages stay with pdf-inspector.
+
+## Is the text of simple pages usable?
+
+There is no ground truth, so this only shows how far the two tools agree. On the eight entirely simple documents, 97.6% to 99.8% of the words from Docling also appear in the pdf-inspector text, in the same order. Most differences are quotation marks and spaces around dashes: pdf-inspector turns `Averbode - Heraanleg` into `Averbode-Heraanleg`. In the spoken reports it also keeps the page header and footer in the text.
+
+## Limitations
+
+- The sample has two document layouts from one publisher. It says nothing about scans or pages with columns.
+- Claude labelled the pages from small page images. Nobody has checked the labels.
+- The sample has more spoken reports than the collection as a whole, and they account for 276 of the 320 pages. The overall 63% depends on that mix.
+- Machine, versions and thread settings are those of the [first experiment](routed-pipeline-experiment.md#setup).
+
 ## Fixed in advance
 
 Written before any PDF of the sample went through pdf-inspector or the router.
