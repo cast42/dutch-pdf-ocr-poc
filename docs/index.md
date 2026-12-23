@@ -14,6 +14,7 @@ The package in `src/dutch_pdf_ocr_poc/` provides:
 - **Track D** ([`kreuzberg`][dutch_pdf_ocr_poc.kreuzberg]): Rust-backed `Kreuzberg` PDF-to-Markdown runner.
 - **Track E** ([`pdf_inspector_runner`][dutch_pdf_ocr_poc.pdf_inspector_runner]): Rust-backed native-text extraction with `pdf-inspector`.
 - **Track F** ([`pleias`][dutch_pdf_ocr_poc.pleias]): Pleias-OCR (28M ONNX) on CPU, loaded from a pinned and reviewed commit.
+- **Routed pipeline** ([`routed`][dutch_pdf_ocr_poc.routed]): pdf-inspector on every page, Docling only for complex and scanned pages.
 - **Raster condition** ([`rasterize`][dutch_pdf_ocr_poc.rasterize]): image-only PDF copies for comparing OCR without a text layer.
 - **Evaluation** ([`evaluate`][dutch_pdf_ocr_poc.evaluate]): CER/WER, text CER/WER without Markdown and table syntax, Dutch diacritic/currency/decimal checks, Markdown structure counts, latency percentiles, and peak RSS.
 - **CLI** ([`cli.main`][dutch_pdf_ocr_poc.cli.main]): unified `dutch-pdf-ocr-poc` command invocable via `just run`.
@@ -21,6 +22,7 @@ The package in `src/dutch_pdf_ocr_poc/` provides:
 ## Experiments
 
 - [Pleias-OCR on CPU](pleias-ocr-experiment.md): native and raster comparison with all other pipelines.
+- [Routing between pdf-inspector and Docling](routed-pipeline-experiment.md): pdf-inspector for simple pages, Docling for the rest.
 
 ## Common Commands
 

@@ -6,6 +6,7 @@ copyright = "Copyright &copy; 2026 The authors"
 nav = [
     { "Home" = "index.md" },
     { "Pleias-OCR experiment" = "pleias-ocr-experiment.md" },
+    { "Routed pipeline experiment" = "routed-pipeline-experiment.md" },
 ]
 
 [project.theme]

@@ -14,6 +14,7 @@ This project implements the pipelines and evaluation harness described in [dutch
 - **Track D (`kreuzberg.py`):** Kreuzberg (Rust document extraction engine with Markdown output and modular Tesseract / PaddleOCR backends).
 - **Track E (`pdf_inspector_runner.py`):** Firecrawl `pdf-inspector` (MIT-licensed Rust layout-aware PDF classifier and native-text-to-Markdown extractor with dual-mode table detection).
 - **Track F (`pleias.py`):** [Pleias-OCR](https://huggingface.co/PleIAs/Pleias-OCR) (MIT, 28.3M parameters, ONNX Runtime on CPU). The runner executes Python code from the model repository, so it only accepts a full commit SHA; the default revision was reviewed before use.
+- **Routed pipeline (`routed.py`):** Runs pdf-inspector on every page, keeps its text for simple pages, and sends pages with tables or columns and scanned pages to Docling.
 - **Raster condition (`rasterize.py`):** Writes image-only copies of PDFs, so pipelines that can read a text layer are compared on pixels alone.
 - **Evaluation (`evaluate.py`):** Whitespace-normalized CER/WER (`jiwer`), text CER/WER that ignore Markdown and table syntax, Dutch diacritics, euro (`€`) and decimal-comma checks, Markdown structure counts, latency percentiles, and peak RSS (`psutil`).
 
@@ -67,6 +68,9 @@ just run pdf-inspector data/input_pdfs --output-dir outputs/pdf-inspector
 # Track F: Pleias-OCR on CPU (downloads the pinned revision on first run)
 just run pleias data/input_pdfs --output-dir outputs/pleias
 
+# Routed: pdf-inspector for simple pages, Docling for complex and scanned pages
+just run routed data/input_pdfs --output-dir outputs/routed
+
 # Raster condition: image-only copies at 200 DPI, then run any OCR pipeline on them
 just run rasterize data/input_pdfs --output-dir data/input_pdfs_raster
 just run pleias data/input_pdfs_raster --output-dir outputs-raster/pleias
@@ -80,6 +84,8 @@ just run evaluate --outputs outputs-raster --report outputs-raster/comparison.md
 ## Results
 
 See the [Pleias-OCR experiment](docs/pleias-ocr-experiment.md) for native and raster results on the two test PDFs. Pleias-OCR did not meet the preset rules for replacing LiteParse or challenging Docling.
+
+See the [routed pipeline experiment](docs/routed-pipeline-experiment.md) for pdf-inspector combined with Docling. Routing saved about 10% of the time on the native PDFs, but pdf-inspector missed the columns on two of the three pages it called simple.
 
 ## Development Commands
 
